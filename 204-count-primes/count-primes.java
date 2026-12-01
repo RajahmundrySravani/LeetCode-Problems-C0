@@ -1,21 +1,19 @@
 class Solution {
     public int countPrimes(int n) {
-        boolean[] p = new boolean[n + 1];
-	    Arrays.fill(p, true);
-	    if(n >= 0) p[0] = false;
-	    if(n >= 1) p[1] = false;
-	    for(int i = 2; i * i < n ; i++) {
-	        if(p[i]) {
-    	        for(int j = i * i; j < n; j += i) {
-    	            p[j] = false;
-    	        }
-	        }
-	    }
-	    int cnt = 0;
-	    for(int i = 0; i < n; i++) {
-	        if(p[i]) cnt++;
-	    }
-	    return cnt;
-
+        if(n <= 1) return 0;
+        boolean spf[] = new boolean[n + 1];
+        Arrays.fill(spf, true);
+        spf[0] = false;
+        spf[1] = false;
+        for(int i = 2; i * i < spf.length; i++) {
+            for(int j = i * i; j < spf.length; j += i) {
+                if(spf[j]) spf[j] = false;
+            }
+        }
+        int cnt = 0;
+        for(int i = 0 ; i < spf.length; i++) {
+            if(i != n && spf[i]) cnt++;
+        }
+        return cnt;
     }
 }
